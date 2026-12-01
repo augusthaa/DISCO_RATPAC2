@@ -87,4 +87,49 @@ SCINTILLATION_WLS_value2: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
 PROPERTY_LIST: ["LIGHT_YIELD", "SCINTWAVEFORM", "SCINT_RISE_TIME", "SCINTWAVEFORMalpha", "SCINTMOD", "SCINTMODalpha", "SCINTMODneutron", "RINDEX", "SCINTILLATION", "SCINTILLATION_WLS", "ABSLENGTH", "RSLENGTH", "REEMISSION_PROB"]
 }
 
-
+{
+name: "OPTICS",
+index: "wls_fiber",
+run_range : [0, 0],
+surface: 1,
+finish: "polished",
+model: "unified",
+polish: 1.0,
+LIGHT_YIELD: 0.0, // Does not scintillate!
+//------------------------------------------------//
+// Refractive Index
+//------------------------------------------------//
+RINDEX_option: "wavelength",
+RINDEX_value1: [ 250.0, 800.0 ],
+RINDEX_value2: [ 1.590, 1.590 ],
+//------------------------------------------------//
+// Re-emission spectrum
+//------------------------------------------------//
+SCINTILLATION_option: "dy_dwavelength",
+SCINTILLATION_value1: [ 250.0, 300.0, 350.0, 400.0, 450.0, 500.0, 550.0, 600.0, 800.0 ],
+SCINTILLATION_value2: [ 0.000, 0.000, 0.000, 0.000, 1.000, 1.000, 0.000, 0.000, 0.000 ], 
+SCINTILLATION_WLS_option: "dy_dwavelength",
+SCINTILLATION_WLS_value1: [ 250.0, 300.0, 350.0, 400.0, 450.0, 500.0, 550.0, 600.0, 800.0 ],
+SCINTILLATION_WLS_value2: [ 0.000, 0.000, 0.000, 0.000, 1.000, 1.000, 0.000, 0.000, 0.000 ], 
+//------------------------------------------------//
+// Quantum efficiency of the WLS dye a function of absorbed wavelength
+//------------------------------------------------//
+REEMISSION_PROB_option: "wavelength",
+REEMISSION_PROB_value1: [ 250.0, 300.0, 350.0, 400.0, 450.0, 500.0, 550.0, 600.0, 800.0 ],
+REEMISSION_PROB_value2: [ 0.900, 0.900, 0.900, 0.900, 0.900, 0.900, 0.900, 0.900, 0.900 ], 
+//------------------------------------------------//
+// Time constants for WLS re-emission
+//------------------------------------------------//
+REEMITWAVEFORM_value1: [-10.0],
+REEMITWAVEFORM_value2: [1.0],
+SCINTWAVEFORM_value1: [-10.0],
+SCINTWAVEFORM_value2: [1.0],
+SCINT_RISE_TIME: 0.1,
+//------------------------------------------------//
+// ABSORPTION LENGTH
+//------------------------------------------------//
+ABSLENGTH_option: "wavelength",
+ABSLENGTH_value1: [ 250.0, 300.0, 350.0, 400.0, 450.00, 500.00, 550.00, 600.00, 800.00 ],
+ABSLENGTH_value2: [ 0.000, 0.500, 0.500, 0.500, 4000.0, 4000.0, 4000.0, 4000.0, 4000.0 ],
+PROPERTY_LIST: ["LIGHT_YIELD", "RINDEX", "SCINTILLATION", "SCINTILLATION_WLS", "ABSLENGTH", "SCINT_RISE_TIME", "SCINTWAVEFORM", "REEMISSION_PROB", "REEMITWAVEFORM"]
+}

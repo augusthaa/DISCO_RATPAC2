@@ -2,7 +2,7 @@
 name: "IO",
 index: "discoNtupleProc",
 run_range: [0, 0],
-default_output_filename: "output.ntuple.root",
+default_output_filename: "disco_output.ntuple.root",
 include_tracking: false,
 include_mcparticles: false,
 include_pmthits: true,

@@ -1,0 +1,25 @@
+/tracking/verbose 0
+/tracking/storeTrajectory 1
+/tracking/discardParticleTrajectory opticalphoton
+
+/rat/proc prune
+/rat/procset prune "mc.track:opticalphoton"
+
+/rat/db/set DETECTOR experiment "DISCO"
+/rat/db/set DETECTOR geo_file "DISCO/construction_DISCO.geo"
+
+/run/initialize
+
+#/rat/proc splitevdaq
+/rat/proc simpledaq
+#/rat/procset trigger_threshold 2.0
+
+#/rat/proclast discontuple
+/rat/proclast outntuple
+
+/generator/add combo gun:point:poisson
+/generator/vtx/set mu- 0.0 0.0 -100.0 1000.0
+/generator/pos/set 0.0 0.0 600.0
+/generator/rate/set 2.0
+
+/run/beamOn 2

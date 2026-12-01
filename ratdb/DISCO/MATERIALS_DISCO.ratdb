@@ -20,3 +20,16 @@ nmaterials: 3,
 materials: ["lab", "ppo", "water"],
 matprop: [0.009977, 2.3e-05, 0.99]
 }
+
+{
+name: "MATERIAL",
+index: "wls_fiber",
+run_range: [0,0],
+density: 1.050,
+nelements: 2,
+nmaterials: 0,
+elements: ["Hydrogen", "Carbon"],
+elemprop: [0.0774, 0.9226],
+index_of_refraction: 1.59
+}
+
