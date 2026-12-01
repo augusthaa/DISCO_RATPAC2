@@ -1,0 +1,38 @@
+/rat/proc prune
+/rat/procset prune "mc.track:opticalphoton"
+
+/rat/db/set DETECTOR experiment "DISCO"
+/rat/db/set DETECTOR geo_file "DISCO/construction_DISCO.geo"
+
+/run/initialize
+
+/tracking/verbose 0
+/tracking/storeTrajectory 1
+/tracking/discardParticleTrajectory opticalphoton
+
+/generator/add combo gun:point:poisson
+/generator/vtx/set mu- 0.0 0.0 -100.0 1000.0
+/generator/pos/set 0.0 0.0 600.0
+/generator/rate/set 1.0
+
+/vis/open VRML2FILE
+/vis/drawVolume
+/vis/scene/add/trajectories rich smooth
+
+/vis/modeling/trajectories/create/drawByParticleID
+/vis/modeling/trajectories/drawByParticleID-0/set mu- blue
+/vis/modeling/trajectories/drawByParticleID-0/default/setDrawLine true
+/vis/modeling/trajectories/drawByParticleID-0/default/setDrawStepPts true
+/vis/modeling/trajectories/drawByParticleID-0/default/setStepPtsSize 3
+/vis/scene/add/hits
+/vis/scene/endOfEventAction accumulate
+
+
+/run/beamOn 1
+
+#/vis/viewer/update
+#/vis/enable
+/vis/enable
+/vis/reviewKeptEvents
+/vis/viewer/rebuild
+/vis/viewer/flush

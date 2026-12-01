@@ -36,7 +36,7 @@ G4VPhysicalVolume *GeoTestCellFactory::Construct(DBLinkPtr table) {
   TCWorldGeo = new G4Tubs("TestCellGeo", 0.0, fCellDia / 2.0,
                           fTestCellHeight / 2.0 + fTopCoverThickness / 2.0,
                           0.0 * CLHEP::deg, 360.0 * CLHEP::deg);
-  TCWorldLV = new G4LogicalVolume(TCWorldGeo, G4Material::GetMaterial("G4_AIR"),
+  TCWorldLV = new G4LogicalVolume(TCWorldGeo, G4Material::GetMaterial("air"),
                                   "TCWorldLV");
   TCWorldLV->SetVisAttributes(G4VisAttributes::GetInvisible());
 
